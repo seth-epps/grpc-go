@@ -18,3 +18,5 @@ require (
 )
 
 replace google.golang.org/grpc => ../..
+
+replace github.com/grpc/grpc-go-xds => ../../grpc-go-xds

@@ -44,6 +44,7 @@ require (
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
 	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+	github.com/grpc/grpc-go-xds v0.0.0 // indirect
 	go.opencensus.io v0.24.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
@@ -72,3 +73,5 @@ replace google.golang.org/grpc => ../..
 replace google.golang.org/grpc/gcp/observability => ../../gcp/observability
 
 replace google.golang.org/grpc/stats/opencensus => ../../stats/opencensus
+
+replace github.com/grpc/grpc-go-xds => ../../grpc-go-xds

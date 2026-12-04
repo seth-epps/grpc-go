@@ -23,9 +23,9 @@ package xdsclient
 import (
 	"context"
 
+	"github.com/grpc/grpc-go-xds/lrsclient"
+	"github.com/grpc/grpc-go-xds/xdsclient"
 	"google.golang.org/grpc/internal/xds/bootstrap"
-	"google.golang.org/grpc/internal/xds/clients/lrsclient"
-	"google.golang.org/grpc/internal/xds/clients/xdsclient"
 
 	v3statuspb "github.com/envoyproxy/go-control-plane/envoy/service/status/v3"
 )

@@ -26,14 +26,15 @@ import (
 	"google.golang.org/grpc"
 	estats "google.golang.org/grpc/experimental/stats"
 	"google.golang.org/grpc/internal/backoff"
+	"google.golang.org/grpc/internal/envconfig"
 	"google.golang.org/grpc/internal/grpclog"
 	"google.golang.org/grpc/internal/xds/bootstrap"
 
-	"google.golang.org/grpc/internal/xds/clients"
-	"google.golang.org/grpc/internal/xds/clients/grpctransport"
-	"google.golang.org/grpc/internal/xds/clients/lrsclient"
-	"google.golang.org/grpc/internal/xds/clients/xdsclient"
-	"google.golang.org/grpc/internal/xds/clients/xdsclient/metrics"
+	clients "github.com/grpc/grpc-go-xds"
+	"github.com/grpc/grpc-go-xds/grpctransport"
+	"github.com/grpc/grpc-go-xds/lrsclient"
+	"github.com/grpc/grpc-go-xds/xdsclient"
+	"github.com/grpc/grpc-go-xds/xdsclient/metrics"
 	xdsbootstrap "google.golang.org/grpc/xds/bootstrap"
 )
 
@@ -139,27 +140,32 @@ func newClientImpl(config *bootstrap.Config, metricsRecorder estats.MetricsRecor
 	if err != nil {
 		return nil, err
 	}
+	c := &clientImpl{
+		bootstrapConfig: config,
+		target:          target,
+		refCount:        1,
+	}
+	c.logger = prefixLogger(c)
+	sLogger := slogLogger(c.logger)
+	gConfig.Logger = sLogger
 	client, err := xdsclient.New(gConfig)
 	if err != nil {
 		return nil, err
 	}
 	lrsC, err := lrsclient.New(lrsclient.Config{
-		Node:                     gConfig.Node,
-		TransportBuilder:         gConfig.TransportBuilder,
-		MinLoadReportingInterval: minLoadReportingInterval,
+		Node:                          gConfig.Node,
+		DisableORCAMetricsPropagation: !envconfig.XDSORCAToLRSPropEnabled,
+		TransportBuilder:              gConfig.TransportBuilder,
+		MinLoadReportingInterval:      minLoadReportingInterval,
+		Logger:                        sLogger,
 	})
 	if err != nil {
+		client.Close()
 		return nil, err
 	}
-	c := &clientImpl{
-		XDSClient:       client,
-		xdsClientConfig: gConfig,
-		bootstrapConfig: config,
-		target:          target,
-		refCount:        1,
-		lrsClient:       lrsC,
-	}
-	c.logger = prefixLogger(c)
+	c.XDSClient = client
+	c.xdsClientConfig = gConfig
+	c.lrsClient = lrsC
 	return c, nil
 }
 
@@ -247,13 +253,14 @@ func BuildXDSClientConfig(config *bootstrap.Config, metricsRecorder estats.Metri
 	}
 
 	return xdsclient.Config{
-		Authorities:        gAuthorities,
-		Servers:            gServerCfgs,
-		Node:               gNode,
-		TransportBuilder:   grpctransport.NewBuilder(grpcTransportConfigs),
-		ResourceTypes:      supportedResourceTypes(config, gServerCfgMap),
-		MetricsReporter:    &metricsReporter{recorder: metricsRecorder, target: target},
-		WatchExpiryTimeout: watchExpiryTimeout,
+		Authorities:                  gAuthorities,
+		DisableResourcePanicRecovery: !envconfig.XDSRecoverPanicInResourceParsing,
+		Servers:                      gServerCfgs,
+		Node:                         gNode,
+		TransportBuilder:             grpctransport.NewBuilder(grpcTransportConfigs),
+		ResourceTypes:                supportedResourceTypes(config, gServerCfgMap),
+		MetricsReporter:              &metricsReporter{recorder: metricsRecorder, target: target},
+		WatchExpiryTimeout:           watchExpiryTimeout,
 	}, nil
 }
 

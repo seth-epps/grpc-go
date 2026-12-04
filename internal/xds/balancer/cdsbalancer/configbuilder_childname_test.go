@@ -21,7 +21,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	"google.golang.org/grpc/internal/xds/clients"
+	clients "github.com/grpc/grpc-go-xds"
 	"google.golang.org/grpc/internal/xds/xdsclient/xdsresource"
 )
 

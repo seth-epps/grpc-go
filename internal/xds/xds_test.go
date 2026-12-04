@@ -25,8 +25,8 @@ import (
 
 	corepb "github.com/envoyproxy/go-control-plane/envoy/api/v2/core"
 	"github.com/google/go-cmp/cmp"
+	clients "github.com/grpc/grpc-go-xds"
 	"google.golang.org/grpc/internal/grpctest"
-	"google.golang.org/grpc/internal/xds/clients"
 )
 
 const ignorePrefix = "XXX_"

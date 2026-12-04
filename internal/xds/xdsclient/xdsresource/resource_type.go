@@ -25,8 +25,8 @@
 package xdsresource
 
 import (
+	"github.com/grpc/grpc-go-xds/xdsclient"
 	"google.golang.org/grpc/internal/xds/bootstrap"
-	"google.golang.org/grpc/internal/xds/clients/xdsclient"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 

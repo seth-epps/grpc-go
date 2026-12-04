@@ -11,6 +11,7 @@ require (
 	github.com/golang/protobuf v1.5.4
 	github.com/google/go-cmp v0.7.0
 	github.com/google/uuid v1.6.0
+	github.com/grpc/grpc-go-xds v0.0.0
 	github.com/spiffe/go-spiffe/v2 v2.9.0
 	go.opentelemetry.io/contrib/detectors/gcp v1.47.0
 	go.opentelemetry.io/otel v1.47.0
@@ -44,3 +45,6 @@ require (
 
 // v1.74.0 was published prematurely with known issues.
 retract [v1.74.0, v1.74.1]
+
+// Local integration until grpc-go-xds is published and versioned.
+replace github.com/grpc/grpc-go-xds => ./grpc-go-xds

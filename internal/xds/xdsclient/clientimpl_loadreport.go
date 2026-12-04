@@ -21,10 +21,10 @@ import (
 	"context"
 	"sync"
 
+	clients "github.com/grpc/grpc-go-xds"
+	"github.com/grpc/grpc-go-xds/grpctransport"
+	"github.com/grpc/grpc-go-xds/lrsclient"
 	"google.golang.org/grpc/internal/xds/bootstrap"
-	"google.golang.org/grpc/internal/xds/clients"
-	"google.golang.org/grpc/internal/xds/clients/grpctransport"
-	"google.golang.org/grpc/internal/xds/clients/lrsclient"
 )
 
 // ReportLoad starts a load reporting stream to the given server. All load

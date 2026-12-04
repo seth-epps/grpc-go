@@ -22,8 +22,8 @@ package loadstore
 import (
 	"sync"
 
-	"google.golang.org/grpc/internal/xds/clients"
-	"google.golang.org/grpc/internal/xds/clients/lrsclient"
+	clients "github.com/grpc/grpc-go-xds"
+	"github.com/grpc/grpc-go-xds/lrsclient"
 )
 
 // NewWrapper creates a Wrapper.

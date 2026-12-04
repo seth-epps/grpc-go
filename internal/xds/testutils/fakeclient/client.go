@@ -22,10 +22,10 @@ package fakeclient
 import (
 	"context"
 
+	clients "github.com/grpc/grpc-go-xds"
+	"github.com/grpc/grpc-go-xds/lrsclient"
 	"google.golang.org/grpc/internal/testutils"
 	"google.golang.org/grpc/internal/xds/bootstrap"
-	"google.golang.org/grpc/internal/xds/clients"
-	"google.golang.org/grpc/internal/xds/clients/lrsclient"
 	"google.golang.org/grpc/internal/xds/xdsclient"
 )
 
